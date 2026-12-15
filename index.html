@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZAMAR</title>
+<meta name="theme-color" content="#143a3f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png"><meta name="apple-mobile-web-app-title" content="ZAMAR">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d2a2e;--pan:#143a3f;--up:#1d4c52;--line:#2b5f65;--ink:#eefaf6;--dim:#a5c8c6;--go:#ff7a59;--goi:#2b0b03;--ok:#ffd9a0}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p{margin:0}h1,h2,h3,.big{font-stretch:78%;font-weight:750;line-height:1.08}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:var(--up);min-height:44px;min-width:44px;padding:0 13px;border-radius:8px;font-weight:600}
+button:disabled{opacity:.4;cursor:default}button.x{background:none}button.go,button[aria-pressed=true]{background:var(--go);color:var(--goi)}
+input,select,textarea{width:100%;min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:#0a2226}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--go)}
+label{display:grid;gap:4px;font-size:15px;font-weight:600}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}[hidden]{display:none!important}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+.row{display:flex;gap:8px;align-items:center}.row>button{flex:none}.wrap{flex-wrap:wrap}.gr{flex:1}.dim{color:var(--dim);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#home{position:fixed;inset:0;z-index:15;background:var(--bg);display:grid;grid-template-rows:minmax(0,1fr) auto;overflow-y:auto}
+#home[hidden]{display:none}
+#hero{display:flex;align-items:center;gap:clamp(14px,3vw,40px);padding:clamp(14px,3vh,36px) max(5vw,18px);min-height:170px}
+#hero svg{width:clamp(96px,24vh,230px);flex:none}#hero h1{font-size:clamp(46px,11vw,120px);line-height:.95}#hero p{font-size:clamp(17px,2.2vw,24px);color:var(--dim);margin-top:6px}
+#menu{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;height:min(56vh,480px)}
+#menu button{background:var(--c);color:#fff;border-radius:0;text-align:start;padding:20px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-weight:500;font-size:16px;line-height:1.3;transition:filter .15s}
+#menu button:hover{filter:brightness(1.12)}#menu button:focus-visible{outline-offset:-6px}
+#menu svg{width:46px;height:46px;margin:0 0 auto;stroke-width:1.9}#menu b{font-size:clamp(24px,2.4vw,34px);font-stretch:78%;font-weight:750;line-height:1.05}
+#menu .p{color:#2b0b03}#menu .p b{font-size:clamp(34px,4.4vw,60px)}#menu .p svg{width:74px;height:74px;fill:currentColor}
+#hfoot{display:flex;justify-content:center;padding:8px 16px max(8px,env(safe-area-inset-bottom,0px));background:var(--bg)}#hfoot:empty{display:none}#hfoot button{background:none;color:var(--dim)}
+@media(max-width:699px),(max-aspect-ratio:1/1){#menu{grid-template-columns:1fr 1fr;height:auto}#menu button{min-height:19vh;padding:14px}#menu .p{grid-column:1/-1;min-height:17vh}#menu .p svg{width:54px;height:54px}#menu svg{width:36px;height:36px;margin-bottom:14px}}
+#intro{position:fixed;inset:0;z-index:30;background:#143a3f;display:grid;place-content:center;justify-items:center;text-align:center;cursor:pointer;transition:opacity .45s}
+#intro.out{opacity:0;pointer-events:none}#intro svg{width:min(52vw,300px)}#intro b{font-size:clamp(50px,13vw,96px);font-stretch:78%;font-weight:750;line-height:1;animation:su .5s .75s both}#intro span{font-size:19px;color:var(--dim);margin-top:10px;animation:su .5s 1s both}
+#intro .cu{transform-box:fill-box;transform-origin:top;animation:cu .5s both}#intro .cu:nth-child(2){animation-delay:.12s}#intro .cu:nth-child(3){animation-delay:.24s}#intro .cu:nth-child(4){animation-delay:.36s}#intro .cu:nth-child(5){animation-delay:.48s}
+@keyframes cu{0%{transform:scaleY(0)}55%{transform:scaleY(1) translateX(9px)}70%{transform:translateX(-6px)}85%{transform:translateX(3px)}}@keyframes su{from{opacity:0;transform:translateY(14px)}}
+#hlp ol{margin:0;padding-inline-start:22px;display:grid;gap:10px}
+</style>
+<div id="intro"><svg viewBox="90 90 332 332" aria-hidden="true"><path d="M118 116H394V176L214 336H394V396H118V336L298 176H118Z" fill="#eefaf6"/><g stroke-width="12" stroke-linecap="round"><path class="cu" d="M176 146V366" stroke="#2d6fb5"/><path class="cu" d="M216 146V366" stroke="#ff7a59"/><path class="cu" d="M256 146V366" stroke="#a5680f"/><path class="cu" d="M296 146V366" stroke="#1f8260"/><path class="cu" d="M336 146V366" stroke="#7d4bb0"/></g></svg><b>ZAMAR</b><span>Toda la banda, como uno solo</span></div>
+<div id="home">
+ <div id="hero"><svg viewBox="104 102 304 308" aria-hidden="true"><path d="M118 116H394V176L214 336H394V396H118V336L298 176H118Z" fill="#eefaf6"/><g stroke-width="12" stroke-linecap="round"><path class="cu" d="M176 146V366" stroke="#2d6fb5"/><path class="cu" d="M216 146V366" stroke="#ff7a59"/><path class="cu" d="M256 146V366" stroke="#a5680f"/><path class="cu" d="M296 146V366" stroke="#1f8260"/><path class="cu" d="M336 146V366" stroke="#7d4bb0"/></g></svg><div><h1>ZAMAR</h1><p>Toda la banda, como uno solo</p></div></div>
+ <div><nav id="menu" aria-label="Menú principal">
+  <button id="mPlay" class="p" style="--c:#ff7a59"><svg class="i" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><b>Tocar</b><span id="mSub">Abre el repertorio</span></button>
+  <button id="mLib" style="--c:#2d6fb5"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><b>Canciones</b><span id="mCnt">Toda la lista</span></button>
+  <button id="mAdd" style="--c:#7d4bb0"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><b>Añadir</b><span>Sube una canción</span></button>
+  <button id="mSt" style="--c:#1f8260"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18l-2 10H5zM12 15v5M8 20h8"/></svg><b>Atril</b><span>Sigue al director</span></button>
+  <button id="mHlp" style="--c:#a5680f"><svg class="i" viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 117 0c0 2.500-3.500 2.500-3.500 5M12 18.500v.1"/></svg><b>Ayuda</b><span>Cómo se usa</span></button>
+ </nav><div id="hfoot"></div></div>
+</div>
+<dialog id="hlp"><div class="f"><h2>Cómo se usa</h2><ol><li><b>Añade una canción.</b> Elige todos los stems o el ZIP. ZAMAR busca el BPM, el tono y las secciones.</li><li><b>Pon nombre a las secciones</b> en Editar: Intro, Verso, Coro.</li><li><b>Arma el repertorio.</b> En Canciones, toca + para añadir cada una.</li><li><b>Toca.</b> Dale a Tocar y pulsa una sección para saltar a ella cuando quieras.</li><li><b>Transmite.</b> Los músicos abren Atril en su teléfono y ven la sección y los acordes.</li></ol><p class="dim">Para que solo la banda oiga el clic, ve a Mezcla y pon el clic y la guía en “Solo L” y lo demás en “Solo R”.</p><div class="row"><span class="gr"></span><button id="hOk" class="go">Entendido</button></div></div></dialog>
+<style>
+#app{height:100%;display:grid;grid-template:minmax(0,1fr)/310px minmax(0,1fr)}
+#wing{background:var(--pan);display:flex;flex-direction:column;height:100%;overflow:hidden}
+#wing>div,#wing header,#wing footer{padding:6px 14px}#wing header{padding-top:14px}#wing h1{font-size:27px}
+#list{flex:1;overflow-y:auto;list-style:none;margin:0;padding:4px 8px}
+#list li{display:flex;align-items:center;border-radius:9px}#list li.on{background:var(--ink);color:#0d2a2e}#list li.on small{color:#3d6266}
+#list .g{flex:1;background:none;color:inherit;text-align:start;display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 8px}
+#list .g span{flex:1;line-height:1.2;overflow-wrap:anywhere}#list small{display:block;color:var(--dim);font-weight:400;font-size:14px}
+#list li>button:not(.g){background:none;color:inherit;padding:0 6px;min-width:40px}
+#wing footer{display:grid;grid-template-columns:1fr auto;gap:8px;padding-bottom:14px}
+</style>
+<div id="app">
+<aside id="wing">
+  <header class="row"><h1 class="gr">ZAMAR</h1><button id="goH" class="x" aria-label="Menú principal" title="Menú principal" style="padding:0"><svg class="i" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></header>
+  <div class="row"><button id="tSet" class="gr" aria-pressed="true">Repertorio</button><button id="tLib" class="gr" aria-pressed="false">Canciones</button></div>
+  <div class="row" id="setBar"><select id="setSel" aria-label="Elegir repertorio"></select><button id="setEd">Editar</button><button id="setNew" aria-label="Nuevo repertorio">+</button></div>
+  <div id="libBar" hidden><input id="q" type="search" placeholder="Buscar canción" aria-label="Buscar canción"></div>
+  <ul id="list"></ul>
+  <p id="sto" class="dim" style="padding:0 14px"></p>
+  <footer><button id="add" class="go">Añadir canción</button><button id="med">Medley</button></footer>
+</aside>
+<style>
+#main{display:flex;flex-direction:column;height:100%;min-height:0;position:relative}
+#top{padding:10px 16px 6px}#top h2{font-size:26px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#back{display:none}
+#tabs{padding:0 16px 8px;overflow-x:auto;flex:none}#me{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ban{background:var(--ok);color:#2c1a00;padding:6px 16px;font-weight:600}#ban button{background:#2c1a00;color:var(--ok)}
+#pane{flex:1;min-height:0;overflow-y:auto;padding:0 0 14px}
+#tl{overflow-x:auto;position:relative;background:#0a2226}
+#tlin{position:relative;height:190px;min-width:100%}
+#tl canvas{position:absolute;left:0;top:72px;height:118px;width:100%}
+#tl .s{position:absolute;top:0;height:72px;border-radius:0;text-align:start;padding:0 10px;color:#fff;background:var(--c);border-inline-end:2px solid #0a2226;font-size:19px;font-stretch:78%;font-weight:750;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+#tl .s.on{box-shadow:inset 0 -9px #fff}#tl .s.q{animation:bl .5s steps(2) infinite}@keyframes bl{50%{filter:brightness(1.7)}}
+#tl .s.lp::after{content:"";position:absolute;inset:4px;border:3px dashed #fff;border-radius:6px}
+#ph{position:absolute;top:0;bottom:0;width:3px;background:#fff;pointer-events:none;left:0;will-change:transform}
+.pad{padding:12px 16px}
+#mix{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 8px}
+.st{flex:1 0 92px;max-width:130px;background:var(--pan);border-radius:10px;padding:8px;display:grid;gap:6px;justify-items:center;align-content:start;border-top:7px solid var(--c)}
+.st b{font-size:14px;line-height:1.15;height:2.3em;overflow:hidden;text-align:center;overflow-wrap:anywhere}
+.fd{display:flex;height:170px;gap:8px;align-items:stretch}.fd input{writing-mode:vertical-lr;direction:rtl;width:34px;height:170px;min-height:0;touch-action:none}
+.mt{width:9px;background:#0a2226;border-radius:5px;overflow:hidden;position:relative}.mt i{position:absolute;inset:0;background:linear-gradient(0deg,#58c9a8 60%,var(--ok) 85%,var(--go));transform-origin:bottom;clip-path:inset(100% 0 0 0)}
+.st .row{gap:5px}.st .row button{padding:0;font-size:14px;min-width:0;width:38px}.st select{font-size:16px;padding:4px;min-height:44px}.st .so[aria-pressed=true]{background:var(--ok)}
+#now{display:grid;grid-template-columns:1.4fr 1fr auto;gap:12px;align-items:end;padding:14px 16px 10px}#now b{display:block;font-stretch:78%;font-weight:750;line-height:1.05;overflow-wrap:anywhere}#nN{font-size:clamp(34px,6vw,60px)}#nX{font-size:clamp(20px,3vw,30px);color:var(--ok)}#nL{font-size:clamp(34px,6vw,60px);font-variant-numeric:tabular-nums;min-width:1.2em;text-align:end}
+#pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px;padding:4px 16px}
+#pads button{background:var(--c);color:#fff;min-height:84px;font-size:23px;font-stretch:78%;font-weight:750;text-align:start;line-height:1.05;overflow-wrap:anywhere}#pads button.on{box-shadow:inset 0 0 0 5px #fff}#pads button.q{animation:bl .5s steps(2) infinite}#pads button.lp{outline:3px dashed var(--ok);outline-offset:-10px}
+#tl.mini #tlin{height:92px}#tl.mini .s{height:12px;min-height:0;font-size:0;padding:0}#tl.mini .s::after{display:none}#tl.mini .s.on{box-shadow:none}#tl.mini canvas{top:12px;height:80px}
+#tr{background:var(--pan);padding:8px 14px max(8px,env(safe-area-inset-bottom,0px));gap:8px;justify-content:center}
+#play{min-width:92px;min-height:58px}#play svg{width:30px;height:30px;fill:currentColor}
+#clock{min-width:104px;font-size:21px;font-variant-numeric:tabular-nums;font-weight:700}#clock small{display:block;font-size:14px;font-weight:500;color:var(--dim)}
+#hello{padding:24px 16px;max-width:560px}#hello h2{font-size:34px;margin-bottom:8px}
+#say{position:absolute;left:16px;right:16px;bottom:88px;background:var(--ink);color:#0d2a2e;border-radius:10px;padding:12px 14px;font-weight:600;z-index:9;max-width:560px;margin:auto}
+@media(max-width:699px){#app{grid-template-columns:minmax(0,1fr)}body:not(.st8) #main{display:none}body.st8 #wing{display:none}#back{display:block}#bSt{display:none}#top{padding:6px 10px}#top h2{font-size:21px}#tabs{padding:0 10px 6px;gap:5px}#tabs button{padding:0 9px;font-size:15px}#jm button{padding:0 10px}#tr{gap:6px;padding-inline:8px}#tr button{padding:0 8px}#play{min-width:64px}#clock{min-width:58px;font-size:17px}#tr button{min-width:40px}#tr{gap:4px}#tlin{height:160px}#tl canvas{height:88px}.st{flex-basis:88px}}
+</style>
+<main id="main">
+  <div id="top" class="row"><button id="back" class="x" aria-label="Volver a la lista"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="gr"><h2 id="ti">Elige una canción</h2><p id="me" class="dim"></p></div><button id="bSt">Atril</button><button id="bTx" aria-pressed="false">Transmitir</button></div>
+  <div id="tabs" class="row" hidden><button data-t="play" aria-pressed="true">Tocar</button><button data-t="mix" aria-pressed="false">Mezcla</button><button data-t="txt" aria-pressed="false">Acordes</button><button data-t="edit" aria-pressed="false">Editar</button><button id="bKey">Tono y tempo</button></div>
+  <div id="ban" class="row" hidden><span class="gr"></span><button></button></div>
+  <div id="pane">
+    <div id="hello"><h2>Toda la banda, como uno solo</h2><p>Añade los stems de una canción, o el ZIP completo. La app busca el BPM, los compases y los cambios de sección.</p></div>
+    <div id="tl" hidden><div id="tlin"></div></div>
+    <section id="vPlay" hidden>
+      <div id="now"><div><span class="dim">Ahora</span><b id="nN"></b></div><div><span class="dim">Sigue</span><b id="nX"></b></div><b id="nL"></b></div>
+      <div id="pads"></div>
+      <div class="row wrap pad"><span class="dim">Al tocar una sección, saltar</span><div class="row" id="jm"><button data-j="now">Ya</button><button data-j="bar">Al compás</button><button data-j="sec">Al terminar</button></div></div>
+    </section>
+    <section id="vMix" hidden><div class="row pad"><span class="dim gr">M silencia. S deja sola esa pista.</span><button id="mv">Ver grupos</button></div><div id="mix"></div></section>
+    <section id="vEdit" hidden></section>
+    <section id="vTxt" hidden></section>
+  </div>
+  <div id="tr" class="row" hidden>
+    <button id="pv" aria-label="Canción anterior"><svg class="i" viewBox="0 0 24 24"><path d="M18 5l-9 7 9 7zM6 5v14"/></svg></button>
+    <button id="sp" aria-label="Volver al inicio"><svg class="i" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button>
+    <button id="play" class="go" aria-label="Tocar"><svg class="i" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+    <button id="lp" aria-pressed="false" aria-label="Repetir esta sección"><svg class="i" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/></svg></button>
+    <button id="nx" aria-label="Canción siguiente"><svg class="i" viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM18 5v14"/></svg></button>
+    <div id="clock">0:00</div>
+    <button id="bPad" aria-pressed="false">Pad</button>
+  </div>
+  <div id="say" role="status" hidden></div>
+</main>
+</div>
+<style>
+dialog{border:0;border-radius:14px;padding:18px;width:min(640px,100vw - 20px);max-height:calc(100% - 20px);background:var(--pan);color:var(--ink)}dialog::backdrop{background:#061518d9}
+dialog h2{font-size:27px}.f{display:grid;gap:12px}.g3{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.drop{border:2px dashed var(--ok);border-radius:10px;padding:16px;cursor:pointer;position:relative}.drop input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.drop:focus-within{outline:3px solid var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{background:var(--c);color:#fff}.chips button.sel{outline:3px solid #fff}
+progress{width:100%;height:12px;accent-color:var(--go)}.err{color:#ffb39f;font-weight:600}
+.se{display:grid;grid-template-columns:12px minmax(0,1fr) 62px auto;gap:8px;align-items:center;padding:4px 0}.se>i{height:40px;border-radius:4px;background:var(--c)}.se time{font-variant-numeric:tabular-nums}
+.se .row{gap:3px}.se .row button{padding:0}.tk{display:grid;grid-template-columns:minmax(0,1fr) 130px 44px;gap:8px;padding:4px 0}
+.ed{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}.ed h3{font-size:21px;margin-bottom:6px}
+#stage{position:fixed;inset:0;background:var(--c,#0d2a2e);z-index:20;display:flex;flex-direction:column;padding:16px max(16px,3vw)}
+#stage .big{font-size:clamp(52px,13vw,150px);overflow-wrap:anywhere}#stage pre{flex:1;overflow:auto;margin:10px 0;white-space:pre-wrap;font:600 clamp(20px,3.4vw,34px)/1.35 Archivo,sans-serif;background:#0003;border-radius:12px;padding:12px}
+#stage pre b{color:#ffe2b0}#sNx{font-size:clamp(20px,4vw,36px);font-weight:700}
+</style>
+<style>
+@media(min-width:700px) and (max-width:1000px){#app{grid-template-columns:236px minmax(0,1fr)}#setBar{flex-wrap:wrap}#setSel{flex:1 1 100%}#tr{gap:6px}#tr button{padding:0 10px}#clock{min-width:84px}}
+@media(min-width:700px) and (max-aspect-ratio:1/1){#pads{grid-template-columns:repeat(3,1fr)}#pads button{min-height:112px;font-size:27px}#tl.mini #tlin{height:92px}#menu b{font-size:34px}#menu button{font-size:19px;padding:20px}#menu svg{width:52px;height:52px}#menu .p svg{width:84px;height:84px}}
+@media(min-width:1400px){#app{grid-template-columns:350px minmax(0,1fr)}#top h2{font-size:34px}#now{padding:24px 28px 16px}#nN,#nL{font-size:84px}#nX{font-size:42px}#pads{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:6px 28px}#pads button{min-height:130px;font-size:32px}.st{max-width:170px}.fd,.fd input{height:280px}#play{min-width:130px;min-height:66px}#menu button{padding:28px 26px;font-size:19px}#menu b{font-size:40px}#menu .p b{font-size:72px}}
+@media(max-width:699px){#hero svg{width:28vw}#hero h1{font-size:14vw}}
+@media(min-width:700px) and (max-width:1000px){#wing .row button{padding:0 8px;font-size:15px}#wing footer{grid-template-columns:1fr}#wing h1{font-size:24px}}
+@media(max-height:500px){#sto{display:none}#tl.mini #tlin{height:54px}#tl.mini canvas{height:42px}#now{padding:6px 16px}#nN,#nL{font-size:30px}#wing footer{grid-template-columns:1fr auto}#wing footer button{font-size:14px;padding:0 8px}#hero{min-height:120px}}
+@media(min-height:700px){#pads{grid-auto-rows:clamp(92px,15vh,170px)}}
+@media(hover:none){button{touch-action:manipulation}}
+</style>
+<div id="stage" hidden><div class="row"><h3 id="sTi" class="gr" style="font-size:22px"></h3><span id="sMe" style="font-weight:700"></span><button id="sX" style="background:#0005">Cerrar</button></div><div class="big" id="sNow"></div><pre id="sTx"></pre><div class="row"><span id="sNx" class="gr"></span><span class="big" id="sLf" style="font-size:44px"></span></div></div>
+
+<dialog id="dAdd"><form class="f" id="fAdd"><h2 id="aT">Añadir canción</h2>
+ <label class="drop"><input id="aF" type="file" multiple accept="audio/*,.mp3,.m4a,.wav,.aac,.aif,.aiff,.ogg,.flac,.zip,application/zip"><span id="aN">Elegir stems o un ZIP</span><span class="dim">Desde este dispositivo, Archivos o Google Drive. Puedes elegir varios a la vez.</span></label>
+ <div id="aM" class="f"><label>Título<input id="aTi" maxlength="120"></label><label>Artista<input id="aAr" maxlength="120"></label></div>
+ <progress id="aP" max="1" value="0" hidden></progress><p id="aS" class="dim" role="status"></p><p id="aE" class="err" role="alert"></p>
+ <div class="row"><span class="gr"></span><button type="button" id="aX">Cancelar</button><button class="go" id="aOk">Importar</button></div></form></dialog>
+<dialog id="dKey"><form class="f" id="fKey"><h2>Tono y tempo</h2><label>Tono<select id="kS"></select></label><label><span>Tempo: <output id="kO"></output></span><input id="kR" type="range" min="75" max="125" step="1"></label>
+ <p class="dim">Clic, guías y batería cambian de tempo, pero no de tono. Cada cambio se prepara una vez en este dispositivo.</p><progress id="kP" max="1" value="0" hidden></progress><p id="kE" class="err" role="alert"></p>
+ <div class="row"><span class="gr"></span><button type="button" id="kX">Cerrar</button><button class="go" id="kOk">Aplicar</button></div></form></dialog>
+<dialog id="dMed"><form class="f" id="fMed"><h2>Medley</h2><label>Nombre<input id="mN" maxlength="120"></label>
+ <label>Primera canción<select id="mA"></select></label><div class="chips" id="mAc"></div><label>Segunda canción<select id="mB"></select></label><div class="chips" id="mBc"></div>
+ <h3>Orden del medley</h3><p class="dim" id="mH"></p><div id="mO"></div><p class="err" id="mE" role="alert"></p>
+ <div class="row"><span class="gr"></span><button type="button" id="mX">Cancelar</button><button class="go">Guardar medley</button></div></form></dialog>
+<dialog id="dSet"><form class="f" id="fSet"><h2>Repertorio</h2><label>Nombre<input id="sN" required maxlength="80" placeholder="Domingo, servicio de 10"></label><label>Fecha<input id="sD" type="date"></label><label>Al terminar cada canción<select id="sA"><option value="0">Parar y esperar</option><option value="1">Seguir con la próxima</option></select></label>
+ <div class="row"><button type="button" id="sDel" class="x err">Borrar</button><span class="gr"></span><button type="button" id="sC">Cancelar</button><button class="go">Guardar</button></div></form></dialog>
+<datalist id="dn"><option>Intro<option>Verso 1<option>Verso 2<option>Verso 3<option>Pre-coro<option>Coro<option>Puente<option>Instrumental<option>Interludio<option>Solo<option>Espontáneo<option>Tag<option>Final</datalist>
+<script src="config.js"></script>
+<script src="nube.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

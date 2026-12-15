@@ -1,0 +1,7 @@
+{
+  "rules": {
+    "songs": { ".read": true, ".write": "auth != null && root.child('directores').child(auth.uid).val() === true" },
+    "sets":  { ".read": true, ".write": "auth != null && root.child('directores').child(auth.uid).val() === true" },
+    "live":  { ".read": true, ".write": "auth != null && root.child('directores').child(auth.uid).val() === true" }
+  }
+}
