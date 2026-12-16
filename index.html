@@ -49,11 +49,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stro
   <button id="mPlay" class="p" style="--c:#ff7a59"><svg class="i" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><b>Tocar</b><span id="mSub">Abre el repertorio</span></button>
   <button id="mLib" style="--c:#2d6fb5"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><b>Canciones</b><span id="mCnt">Toda la lista</span></button>
   <button id="mAdd" style="--c:#7d4bb0"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><b>Añadir</b><span>Sube una canción</span></button>
-  <button id="mSt" style="--c:#1f8260"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18l-2 10H5zM12 15v5M8 20h8"/></svg><b>Atril</b><span>Sigue al director</span></button>
+  <button id="mSt" style="--c:#1f8260"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18l-2 10H5zM12 15v5M8 20h8"/></svg><b>Atril</b><span>Letra y notas en vivo</span></button>
   <button id="mHlp" style="--c:#a5680f"><svg class="i" viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 117 0c0 2.500-3.500 2.500-3.500 5M12 18.500v.1"/></svg><b>Ayuda</b><span>Cómo se usa</span></button>
  </nav><div id="hfoot"></div></div>
 </div>
-<dialog id="hlp"><div class="f"><h2>Cómo se usa</h2><ol><li><b>Añade una canción.</b> Elige todos los stems o el ZIP. ZAMAR busca el BPM, el tono y las secciones.</li><li><b>Pon nombre a las secciones</b> en Editar: Intro, Verso, Coro.</li><li><b>Arma el repertorio.</b> En Canciones, toca + para añadir cada una.</li><li><b>Toca.</b> Dale a Tocar y pulsa una sección para saltar a ella cuando quieras.</li><li><b>Transmite.</b> Los músicos abren Atril en su teléfono y ven la sección y los acordes.</li></ol><p class="dim">Para que solo la banda oiga el clic, ve a Mezcla y pon el clic y la guía en “Solo L” y lo demás en “Solo R”.</p><div class="row"><span class="gr"></span><button id="hOk" class="go">Entendido</button></div></div></dialog>
+<dialog id="hlp"><div class="f"><h2>Cómo se usa</h2><ol><li><b>Añade una canción.</b> Elige todos los stems o el ZIP. ZAMAR busca el BPM, el tono y las secciones.</li><li><b>Pon nombre a las secciones</b> en Editar: Intro, Verso, Coro.</li><li><b>Pega la letra con las notas</b> en la pestaña Letra.</li><li><b>Arma el repertorio.</b> En Canciones, toca + para añadir cada una.</li><li><b>Toca.</b> Dale a Tocar y pulsa una sección para saltar a ella cuando quieras.</li><li><b>Transmite.</b> Los músicos abren Atril en su teléfono y escogen qué ver: letra, notas o solo la sección.</li></ol><p class="dim">Para que solo la banda oiga el clic, ve a Mezcla y pon el clic y la guía en “Solo L” y lo demás en “Solo R”.</p><div class="row"><span class="gr"></span><button id="hOk" class="go">Entendido</button></div></div></dialog>
 <style>
 #app{height:100%;display:grid;grid-template:minmax(0,1fr)/310px minmax(0,1fr)}
 #wing{background:var(--pan);display:flex;flex-direction:column;height:100%;overflow:hidden}
@@ -108,7 +108,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stro
 </style>
 <main id="main">
   <div id="top" class="row"><button id="back" class="x" aria-label="Volver a la lista"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="gr"><h2 id="ti">Elige una canción</h2><p id="me" class="dim"></p></div><button id="bSt">Atril</button><button id="bTx" aria-pressed="false">Transmitir</button></div>
-  <div id="tabs" class="row" hidden><button data-t="play" aria-pressed="true">Tocar</button><button data-t="mix" aria-pressed="false">Mezcla</button><button data-t="txt" aria-pressed="false">Acordes</button><button data-t="edit" aria-pressed="false">Editar</button><button id="bKey">Tono y tempo</button></div>
+  <div id="tabs" class="row" hidden><button data-t="play" aria-pressed="true">Tocar</button><button data-t="mix" aria-pressed="false">Mezcla</button><button data-t="txt" aria-pressed="false">Letra</button><button data-t="edit" aria-pressed="false">Editar</button><button id="bKey">Tono y tempo</button></div>
   <div id="ban" class="row" hidden><span class="gr"></span><button></button></div>
   <div id="pane">
     <div id="hello"><h2>Toda la banda, como uno solo</h2><p>Añade los stems de una canción, o el ZIP completo. La app busca el BPM, los compases y los cambios de sección.</p></div>
@@ -143,9 +143,16 @@ progress{width:100%;height:12px;accent-color:var(--go)}.err{color:#ffb39f;font-w
 .se{display:grid;grid-template-columns:12px minmax(0,1fr) 62px auto;gap:8px;align-items:center;padding:4px 0}.se>i{height:40px;border-radius:4px;background:var(--c)}.se time{font-variant-numeric:tabular-nums}
 .se .row{gap:3px}.se .row button{padding:0}.tk{display:grid;grid-template-columns:minmax(0,1fr) 130px 44px;gap:8px;padding:4px 0}
 .ed{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}.ed h3{font-size:21px;margin-bottom:6px}
-#stage{position:fixed;inset:0;background:var(--c,#0d2a2e);z-index:20;display:flex;flex-direction:column;padding:16px max(16px,3vw)}
-#stage .big{font-size:clamp(52px,13vw,150px);overflow-wrap:anywhere}#stage pre{flex:1;overflow:auto;margin:10px 0;white-space:pre-wrap;font:600 clamp(20px,3.4vw,34px)/1.35 Archivo,sans-serif;background:#0003;border-radius:12px;padding:12px}
-#stage pre b{color:#ffe2b0}#sNx{font-size:clamp(20px,4vw,36px);font-weight:700}
+#stage{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;gap:8px;padding:10px max(12px,2vw) max(10px,env(safe-area-inset-bottom,0px))}
+#sTi{font-size:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sMe{font-weight:700;white-space:nowrap}
+#sHd{background:var(--c,#143a3f);border-radius:12px;padding:8px 14px;display:flex;align-items:center;gap:14px}#sNow{flex:1;font-size:clamp(28px,6vw,52px);overflow-wrap:anywhere}#sNx{font-weight:700;font-size:clamp(15px,2.4vw,24px);text-align:end}#sLf{font-size:clamp(28px,6vw,52px);font-variant-numeric:tabular-nums}
+#stage.sec #sTx{display:none}#stage.sec #sHd{flex:1;flex-direction:column;justify-content:center;align-items:flex-start;padding:24px}#stage.sec #sNow{flex:none;font-size:clamp(60px,17vw,190px)}#stage.sec #sNx{font-size:clamp(26px,5vw,48px);text-align:start}#stage.sec #sLf{font-size:clamp(60px,14vw,140px)}
+#sTx{flex:1;min-height:0;overflow-y:auto;background:#0a2226;border-radius:12px;padding:10px 14px 40vh;font-size:var(--fs,22px);line-height:1.3;position:relative}#stage.one #sTx{padding-bottom:14px}
+#sTx section{padding:8px 10px;border-radius:10px;border:3px solid transparent}#sTx section.on{border-color:var(--c);background:#143a3f}#sTx h4{margin:0 0 6px;display:table;background:var(--c);color:#fff;border-radius:6px;padding:1px 10px;font-size:.8em}
+.ln{margin:0 0 .35em}.w{display:inline-block;vertical-align:bottom;max-width:100%}.sg{display:inline-block;vertical-align:bottom;white-space:pre}.sg i{display:block;font-style:normal;font-weight:750;color:var(--ok);min-height:1.25em;padding-inline-end:.35em}.sg u{display:block;text-decoration:none;min-height:1.25em}.only .sg u{display:none}.only .sg i{padding-inline-end:1.1em}
+#sVw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#sVw button{padding:4px;line-height:1.15;min-height:50px}
+#sPn{position:absolute;right:max(12px,2vw);top:62px;width:310px;max-width:calc(100% - 24px);background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px;z-index:2;box-shadow:0 12px 32px #0008}
+#hoja{min-height:46vh;font:16px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto}
 </style>
 <style>
 @media(min-width:700px) and (max-width:1000px){#app{grid-template-columns:236px minmax(0,1fr)}#setBar{flex-wrap:wrap}#setSel{flex:1 1 100%}#tr{gap:6px}#tr button{padding:0 10px}#clock{min-width:84px}}
@@ -157,7 +164,11 @@ progress{width:100%;height:12px;accent-color:var(--go)}.err{color:#ffb39f;font-w
 @media(min-height:700px){#pads{grid-auto-rows:clamp(92px,15vh,170px)}}
 @media(hover:none){button{touch-action:manipulation}}
 </style>
-<div id="stage" hidden><div class="row"><h3 id="sTi" class="gr" style="font-size:22px"></h3><span id="sMe" style="font-weight:700"></span><button id="sX" style="background:#0005">Cerrar</button></div><div class="big" id="sNow"></div><pre id="sTx"></pre><div class="row"><span id="sNx" class="gr"></span><span class="big" id="sLf" style="font-size:44px"></span></div></div>
+<div id="stage" hidden><div class="row"><h3 id="sTi" class="gr"></h3><span id="sMe"></span><button id="sOp" aria-expanded="false">Ajustes</button><button id="sX">Cerrar</button></div>
+<div id="sHd"><div class="big" id="sNow"></div><span id="sNx"></span><span class="big" id="sLf"></span></div>
+<div id="sTx" tabindex="0" aria-label="Letra y notas"></div>
+<div id="sVw" role="group" aria-label="Qué quiero ver"><button data-v="todo">Letra y notas</button><button data-v="letra">Solo letra</button><button data-v="notas">Solo notas</button><button data-v="sec">Solo sección</button></div>
+<div id="sPn" class="f" hidden><label>Canción<select id="sSg"></select></label><label>Mostrar<select id="sFu"><option value="1">Canción completa</option><option value="0">Solo la parte que suena</option></select></label><label>Notas como<select id="sNt"><option value="abc">C, D, E</option><option value="do">Do, Re, Mi</option><option value="num">Números (1, 4, 5)</option></select></label><div class="row"><b class="gr">Tamaño de letra</b><button id="sA1" aria-label="Letra más pequeña">A−</button><button id="sA2" aria-label="Letra más grande">A+</button></div></div></div>
 
 <dialog id="dAdd"><form class="f" id="fAdd"><h2 id="aT">Añadir canción</h2>
  <label class="drop"><input id="aF" type="file" multiple accept="audio/*,.mp3,.m4a,.wav,.aac,.aif,.aiff,.ogg,.flac,.zip,application/zip"><span id="aN">Elegir stems o un ZIP</span><span class="dim">Desde este dispositivo, Archivos o Google Drive. Puedes elegir varios a la vez.</span></label>
