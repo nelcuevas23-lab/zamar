@@ -1,5 +1,5 @@
 /* Primero la red; si falla o tarda, la copia guardada. Así la app abre aunque se caiga el Wi-Fi. */
-const K = 'zamar-1', A = ['./', 'index.html', 'app.js', 'nube.js', 'config.js', 'manifest.webmanifest', 'icono-192.png'];
+const K = 'zamar-2', A = ['./', 'index.html', 'app.js', 'nube.js', 'config.js', 'manifest.webmanifest', 'icono-192.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(K).then(c => c.addAll(A))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
